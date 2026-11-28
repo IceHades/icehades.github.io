@@ -1,373 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Warframe Fan Tools</title>
-    <meta
-      name="description"
-      content="Unofficial, free Warframe fan tools by IceHades: Prime Hunt Planner and Resource Calculator."
-    />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 28 16 16 30 4 16Z%27 fill=%27%238f6a17%27/%3E%3Cpath d=%27M16 9 22 16 16 23 10 16Z%27 fill=%27%234cc9c0%27/%3E%3C/svg%3E"
-    />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: light-dark(#f3efe4, #14130f);
-        --ink: light-dark(#1c1a15, #efe9da);
-        --card: light-dark(#fffdf7, #1e1c17);
-        --line: light-dark(#dcd2bb, #3b362c);
-        --gold: light-dark(#8f6a17, #d9b45a);
-        --void: light-dark(#0b7570, #4cc9c0);
-        --mute: light-dark(#655e4e, #a89f8a);
-        --soft: light-dark(#ebe4d3, #26231d);
-        --head:
-          "Rajdhani", "Bahnschrift", "DIN Alternate", "Roboto Condensed",
-          "Arial Narrow", system-ui, sans-serif;
-      }
-      :root[data-theme="light"] {
-        color-scheme: light;
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-        min-width: 0;
-      }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font:
-          16px/1.55 system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          Ubuntu,
-          "Noto Sans",
-          sans-serif;
-        overflow-x: clip;
-      }
-      h1,
-      h2 {
-        font-family: var(--head);
-        line-height: 1.05;
-        margin: 0;
-        text-wrap: balance;
-        letter-spacing: 0.01em;
-      }
-      .wrap {
-        max-width: 1040px;
-        margin: 0 auto;
-        padding: 0 max(4vw, 16px);
-      }
-      header.top {
-        border-bottom: 3px solid var(--gold);
-        background: var(--soft);
-      }
-      header.top .wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px 24px;
-        align-items: end;
-        justify-content: space-between;
-        padding-block: clamp(28px, 5vw, 56px) 24px;
-      }
-      h1 {
-        font-size: clamp(34px, 6vw, 52px);
-        font-weight: 700;
-      }
-      .sub {
-        margin: 8px 0 0;
-        color: var(--mute);
-        max-width: 58ch;
-        font-size: 17px;
-      }
-      select {
-        min-height: 44px;
-        font: inherit;
-        font-size: 16px;
-        color: inherit;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--card);
-      }
-      :focus-visible {
-        outline: 3px solid var(--void);
-        outline-offset: 2px;
-      }
-      .tools {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-        gap: 20px;
-        padding-block: 32px;
-      }
-      .tool {
-        display: flex;
-        flex-direction: column;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        overflow: hidden;
-      }
-      .art {
-        height: 150px;
-        background: var(--soft);
-        border-bottom: 1px solid var(--line);
-        position: relative;
-      }
-      .art svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      .body {
-        padding: 18px 20px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        flex: 1;
-      }
-      h2 {
-        font-size: 28px;
-        font-weight: 700;
-      }
-      .body p {
-        margin: 0;
-        color: var(--mute);
-      }
-      .body ul {
-        margin: 0;
-        padding-left: 20px;
-      }
-      .links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: auto;
-        padding-top: 6px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 18px;
-        border-radius: 8px;
-        border: 1px solid var(--gold);
-        font-weight: 600;
-        text-decoration: none;
-        color: var(--ink);
-      }
-      .btn.main {
-        background: var(--gold);
-        color: var(--bg);
-      }
-      .btn:hover {
-        filter: brightness(1.08);
-      }
-      .note {
-        padding: 12px 16px;
-        border-left: 4px solid var(--gold);
-        background: var(--soft);
-        border-radius: 6px;
-        font-size: 14px;
-        margin-bottom: 32px;
-      }
-      footer {
-        font-size: 13px;
-        color: var(--mute);
-        padding-block: 24px 40px;
-        border-top: 1px solid var(--line);
-      }
-      footer a {
-        color: inherit;
-      }
-      footer p {
-        margin: 0 0 4px;
-      }
-    </style>
-  </head>
-  <body>
-    <header class="top">
-      <div class="wrap">
-        <div>
-          <h1 data-i="title">Warframe Fan Tools</h1>
-          <p class="sub" data-i="sub"></p>
-        </div>
-        <select id="lang" aria-label="Language / Sprache">
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-        </select>
-      </div>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warframe Fan Tools</title>
+<meta name="description" content="Unofficial, free Warframe fan tools by IceHades: Prime Hunt Planner and Resource Calculator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 28 16 16 30 4 16Z%27 fill=%27%238f6a17%27/%3E%3Cpath d=%27M16 9 22 16 16 23 10 16Z%27 fill=%27%234cc9c0%27/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe4,#14130f);--ink:light-dark(#1c1a15,#efe9da);--card:light-dark(#fffdf7,#1e1c17);
+--line:light-dark(#dcd2bb,#3b362c);--gold:light-dark(#8f6a17,#d9b45a);--void:light-dark(#0b7570,#4cc9c0);
+--mute:light-dark(#655e4e,#a89f8a);--soft:light-dark(#ebe4d3,#26231d);
+--head:"Rajdhani","Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2{font-family:var(--head);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{border-bottom:3px solid var(--gold);background:var(--soft)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;padding-block:clamp(28px,5vw,56px) 24px}
+h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.sub{margin:8px 0 0;color:var(--mute);max-width:58ch;font-size:17px}
+select{min-height:44px;font:inherit;font-size:16px;color:inherit;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+:focus-visible{outline:3px solid var(--void);outline-offset:2px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;padding-block:32px}
+.tool{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.art{height:150px;background:var(--soft);border-bottom:1px solid var(--line);position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+h2{font-size:28px;font-weight:700}
+.body p{margin:0;color:var(--mute)}
+.body ul{margin:0;padding-left:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--gold);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--gold);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+.note{padding:12px 16px;border-left:4px solid var(--gold);background:var(--soft);border-radius:6px;font-size:14px;margin-bottom:32px}
+footer{font-size:13px;color:var(--mute);padding-block:24px 40px;border-top:1px solid var(--line)}
+footer a{color:inherit}footer p{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1 data-i="title">Warframe Fan Tools</h1><p class="sub" data-i="sub"></p></div>
+  <select id="lang" aria-label="Language / Sprache"><option value="en">English</option><option value="de">Deutsch</option></select>
+</div></header>
 
-    <main class="wrap">
-      <div class="tools">
-        <article class="tool">
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
-              <g style="fill: none; stroke: var(--line); stroke-width: 1.5">
-                <path d="M0 120 400 40M0 60 400 140" />
-              </g>
-              <g transform="translate(200 75)">
-                <path d="M0-52 42 0 0 52-42 0Z" style="fill: var(--gold)" />
-                <path d="M0-26 21 0 0 26-21 0Z" style="fill: var(--void)" />
-              </g>
-              <g style="fill: var(--gold); opacity: 0.55">
-                <path d="M90 48 106 68 90 88 74 68Z" />
-                <path d="M310 62 326 82 310 102 294 82Z" />
-              </g>
-            </svg>
-          </div>
-          <div class="body">
-            <h2 data-i="phT"></h2>
-            <p data-i="phD"></p>
-            <ul>
-              <li data-i="phF1"></li>
-              <li data-i="phF2"></li>
-              <li data-i="phF3"></li>
-            </ul>
-            <div class="links">
-              <a class="btn main" href="prime-hunt/" data-i="open"></a
-              ><a
-                class="btn"
-                href="https://github.com/IceHades/prime-hunt"
-                data-i="code"
-              ></a>
-            </div>
-          </div>
-        </article>
-        <article class="tool">
-          <div class="art" aria-hidden="true">
-            <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
-              <g style="fill: none; stroke: var(--line); stroke-width: 1.5">
-                <path d="M0 40 400 120M0 100 400 30" />
-              </g>
-              <g transform="translate(150 30)">
-                <rect
-                  width="100"
-                  height="90"
-                  rx="10"
-                  style="fill: var(--gold)"
-                />
-                <g
-                  style="
-                    stroke: var(--void);
-                    stroke-width: 9;
-                    stroke-linecap: round;
-                  "
-                >
-                  <path d="M22 28h40M22 48h56M22 68h30" />
-                </g>
-              </g>
-              <g style="fill: var(--gold); opacity: 0.55">
-                <circle cx="85" cy="70" r="12" />
-                <circle cx="320" cy="85" r="12" />
-              </g>
-            </svg>
-          </div>
-          <div class="body">
-            <h2 data-i="rcT"></h2>
-            <p data-i="rcD"></p>
-            <ul>
-              <li data-i="rcF1"></li>
-              <li data-i="rcF2"></li>
-              <li data-i="rcF3"></li>
-            </ul>
-            <div class="links">
-              <a class="btn main" href="resource-calculator/" data-i="open"></a
-              ><a
-                class="btn"
-                href="https://github.com/IceHades/resource-calculator"
-                data-i="code"
-              ></a>
-            </div>
-          </div>
-        </article>
+<main class="wrap">
+  <div class="tools">
+    <article class="tool">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+        <g style="fill:none;stroke:var(--line);stroke-width:1.5"><path d="M0 120 400 40M0 60 400 140"/></g>
+        <g transform="translate(200 75)"><path d="M0-52 42 0 0 52-42 0Z" style="fill:var(--gold)"/><path d="M0-26 21 0 0 26-21 0Z" style="fill:var(--void)"/></g>
+        <g style="fill:var(--gold);opacity:.55"><path d="M90 48 106 68 90 88 74 68Z"/><path d="M310 62 326 82 310 102 294 82Z"/></g>
+      </svg></div>
+      <div class="body">
+        <h2 data-i="phT"></h2>
+        <p data-i="phD"></p>
+        <ul><li data-i="phF1"></li><li data-i="phF2"></li><li data-i="phF3"></li></ul>
+        <div class="links"><a class="btn main" href="prime-hunt/" data-i="open"></a><a class="btn" href="https://github.com/IceHades/prime-hunt" data-i="code"></a></div>
       </div>
-      <p class="note" data-i="note"></p>
-    </main>
-
-    <footer>
-      <div class="wrap">
-        <p data-i="foot1"></p>
-        <p>
-          <span data-i="foot2"></span>
-          <a href="https://github.com/IceHades">github.com/IceHades</a>
-        </p>
+    </article>
+    <article class="tool">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+        <g style="fill:none;stroke:var(--line);stroke-width:1.5"><path d="M0 40 400 120M0 100 400 30"/></g>
+        <g transform="translate(150 30)"><rect width="100" height="90" rx="10" style="fill:var(--gold)"/>
+          <g style="stroke:var(--void);stroke-width:9;stroke-linecap:round"><path d="M22 28h40M22 48h56M22 68h30"/></g></g>
+        <g style="fill:var(--gold);opacity:.55"><circle cx="85" cy="70" r="12"/><circle cx="320" cy="85" r="12"/></g>
+      </svg></div>
+      <div class="body">
+        <h2 data-i="rcT"></h2>
+        <p data-i="rcD"></p>
+        <ul><li data-i="rcF1"></li><li data-i="rcF2"></li><li data-i="rcF3"></li></ul>
+        <div class="links"><a class="btn main" href="resource-calculator/" data-i="open"></a><a class="btn" href="https://github.com/IceHades/resource-calculator" data-i="code"></a></div>
       </div>
-    </footer>
+    </article>
+  </div>
+  <p class="note" data-i="note"></p>
+</main>
 
-    <script>
-      {
-        const T = {
-          en: {
-            title: "Warframe Fan Tools",
-            sub: "Free, open-source helpers for Warframe players. No account, no tracking: everything runs in your browser.",
-            phT: "Prime Hunt Planner",
-            phD: "Plan your Prime farming and see which relics you still need.",
-            phF1: "Wishlist with progress per Prime set",
-            phF2: "Relics per part, farmable or vaulted",
-            phF3: "Active Void Fissures",
-            rcT: "Resource Calculator",
-            rcD: "Plan what you want to build and see everything it costs.",
-            rcF1: "Build queue with quantities",
-            rcF2: "Total credits, resources and parts",
-            rcF3: "Where to farm each resource",
-            open: "Open tool",
-            code: "Source code",
-            note: "Each tool stores your data only in this browser. Use the Backup button in each tool to save your data as a file.",
-            foot1:
-              "Unofficial fan site, not affiliated with or endorsed by Digital Extremes. Warframe is a trademark of Digital Extremes Ltd.",
-            foot2: "Made by IceHades –",
-          },
-          de: {
-            title: "Warframe Fan-Tools",
-            sub: "Kostenlose Open-Source-Helfer für Warframe-Spieler. Kein Konto, kein Tracking: alles läuft in deinem Browser.",
-            phT: "Prime-Jagd-Planer",
-            phD: "Plane deine Prime-Jagd und sieh, welche Relikte dir noch fehlen.",
-            phF1: "Wunschliste mit Fortschritt pro Prime-Set",
-            phF2: "Relikte pro Teil, farmbar oder vaulted",
-            phF3: "Aktive Void-Risse",
-            rcT: "Ressourcen-Rechner",
-            rcD: "Plane, was du bauen willst, und sieh, was alles kostet.",
-            rcF1: "Bauliste mit Anzahl",
-            rcF2: "Credits, Ressourcen und Teile gesamt",
-            rcF3: "Wo du jede Ressource farmst",
-            open: "Tool öffnen",
-            code: "Quellcode",
-            note: "Jedes Tool speichert deine Daten nur in diesem Browser. Mit dem Backup-Button im jeweiligen Tool kannst du sie als Datei sichern.",
-            foot1:
-              "Inoffizielle Fan-Seite, nicht mit Digital Extremes verbunden oder von ihnen autorisiert. Warframe ist eine Marke von Digital Extremes Ltd.",
-            foot2: "Erstellt von IceHades –",
-          },
-        };
-        let L = "en";
-        try {
-          const s = localStorage.getItem("hub-lang");
-          if (T[s]) L = s;
-        } catch (e) {}
-        const apply = () => {
-          document.documentElement.lang = L;
-          document.title = T[L].title;
-          for (const el of document.querySelectorAll("[data-i]"))
-            el.textContent = T[L][el.dataset.i] ?? T.en[el.dataset.i] ?? "";
-          document.querySelector("#lang").value = L;
-        };
-        document.querySelector("#lang").addEventListener("change", (e) => {
-          L = T[e.target.value] ? e.target.value : "en";
-          try {
-            localStorage.setItem("hub-lang", L);
-          } catch (x) {}
-          apply();
-        });
-        apply();
-      }
-    </script>
-  </body>
+<footer><div class="wrap">
+  <p data-i="foot1"></p>
+  <p><span data-i="foot2"></span> <a href="https://github.com/IceHades">github.com/IceHades</a></p>
+  <p><a href="privacy.html" id="privLink" data-i="privacy"></a></p>
+</div></footer>
+
+<script>
+{
+const T={
+en:{title:'Warframe Fan Tools',sub:'Free, open-source helpers for Warframe players. No account, no tracking: everything runs in your browser.',
+ phT:'Prime Hunt Planner',phD:'Plan your Prime farming and see which relics you still need.',phF1:'Wishlist with progress per Prime set',phF2:'Relics per part, farmable or vaulted',phF3:'Active Void Fissures',
+ rcT:'Resource Calculator',rcD:'Plan what you want to build and see everything it costs.',rcF1:'Build queue with quantities',rcF2:'Total credits, resources and parts',rcF3:'Where to farm each resource',
+ open:'Open tool',code:'Source code',
+ note:'Each tool stores your data only in this browser. Use the Backup button in each tool to save your data as a file.',
+ foot1:'Unofficial fan site, not affiliated with or endorsed by Digital Extremes. Warframe is a trademark of Digital Extremes Ltd.',foot2:'Made by IceHades –',privacy:'Privacy policy'},
+de:{title:'Warframe Fan-Tools',sub:'Kostenlose Open-Source-Helfer für Warframe-Spieler. Kein Konto, kein Tracking: alles läuft in deinem Browser.',
+ phT:'Prime-Jagd-Planer',phD:'Plane deine Prime-Jagd und sieh, welche Relikte dir noch fehlen.',phF1:'Wunschliste mit Fortschritt pro Prime-Set',phF2:'Relikte pro Teil, farmbar oder vaulted',phF3:'Aktive Void-Risse',
+ rcT:'Ressourcen-Rechner',rcD:'Plane, was du bauen willst, und sieh, was alles kostet.',rcF1:'Bauliste mit Anzahl',rcF2:'Credits, Ressourcen und Teile gesamt',rcF3:'Wo du jede Ressource farmst',
+ open:'Tool öffnen',code:'Quellcode',
+ note:'Jedes Tool speichert deine Daten nur in diesem Browser. Mit dem Backup-Button im jeweiligen Tool kannst du sie als Datei sichern.',
+ foot1:'Inoffizielle Fan-Seite, nicht mit Digital Extremes verbunden oder von ihnen autorisiert. Warframe ist eine Marke von Digital Extremes Ltd.',foot2:'Erstellt von IceHades –',privacy:'Datenschutzerklärung'}
+};
+let L='en';
+try{const s=localStorage.getItem('hub-lang');if(T[s])L=s}catch(e){}
+const apply=()=>{
+  document.documentElement.lang=L;document.title=T[L].title;
+  for(const el of document.querySelectorAll('[data-i]'))el.textContent=T[L][el.dataset.i]??T.en[el.dataset.i]??'';
+  document.querySelector('#lang').value=L;document.querySelector('#privLink').href='privacy.html#'+L;
+};
+document.querySelector('#lang').addEventListener('change',e=>{L=T[e.target.value]?e.target.value:'en';try{localStorage.setItem('hub-lang',L)}catch(x){}apply()});
+apply();
+}
+</script>
+</body>
 </html>

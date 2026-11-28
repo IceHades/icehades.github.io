@@ -10,9 +10,9 @@ Start page for my free, open-source Warframe helpers.
 
 ## Tools
 
-| Tool | Description | Live | Code |
-|---|---|---|---|
-| Prime Hunt Planner | Plan your Prime farming: wishlist, relics per part, vaulted status, active Void Fissures | [Open](https://icehades.github.io/prime-hunt/) | [Repo](https://github.com/IceHades/prime-hunt) |
+| Tool                | Description                                                                              | Live                                                    | Code                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| Prime Hunt Planner  | Plan your Prime farming: wishlist, relics per part, vaulted status, active Void Fissures | [Open](https://icehades.github.io/prime-hunt/)          | [Repo](https://github.com/IceHades/prime-hunt)          |
 | Resource Calculator | Plan what you want to build: total credits, resources and parts, plus where to farm them | [Open](https://icehades.github.io/resource-calculator/) | [Repo](https://github.com/IceHades/resource-calculator) |
 
 ## How it works
@@ -24,6 +24,7 @@ The start page makes no network requests. Its only stored value is the selected 
 
 ## Privacy
 
+- Full privacy policy (English and German): https://icehades.github.io/privacy.html
 - No cookies, no tracking, no analytics.
 - No external fonts or CDNs.
 - All tools store your data only in your browser. Each tool has a **Backup** button to export and import your data as a file.
@@ -35,7 +36,7 @@ The start page makes no network requests. Its only stored value is the selected 
 
 ## Contact
 
-Questions, bug reports or feedback? Reach me at **your.email@example.com**
+Questions, bug reports or feedback? Reach me at icehades@pm.me
 or open an [issue](https://github.com/IceHades/icehades.github.io/issues).
 
 **Rights holders:** If you are a rights holder (e.g. Digital Extremes or the maintainers

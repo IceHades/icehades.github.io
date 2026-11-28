@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy · Warframe Fan Tools</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2 28 16 16 30 4 16Z%27 fill=%27%238f6a17%27/%3E%3Cpath d=%27M16 9 22 16 16 23 10 16Z%27 fill=%27%234cc9c0%27/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3efe4, #14130f);
+        --ink: light-dark(#1c1a15, #efe9da);
+        --card: light-dark(#fffdf7, #1e1c17);
+        --line: light-dark(#dcd2bb, #3b362c);
+        --gold: light-dark(#8f6a17, #d9b45a);
+        --void: light-dark(#0b7570, #4cc9c0);
+        --mute: light-dark(#655e4e, #a89f8a);
+        --soft: light-dark(#ebe4d3, #26231d);
+        --head:
+          "Rajdhani", "Bahnschrift", "DIN Alternate", "Roboto Condensed",
+          "Arial Narrow", system-ui, sans-serif;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Ubuntu,
+          "Noto Sans",
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2 {
+        font-family: var(--head);
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+        letter-spacing: 0.01em;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 0 max(4vw, 16px);
+      }
+      header.top {
+        border-bottom: 3px solid var(--gold);
+        background: var(--soft);
+      }
+      header.top .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        align-items: end;
+        justify-content: space-between;
+        padding-block: 24px 18px;
+      }
+      .crumbs {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      .crumbs a {
+        color: var(--gold);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 44px);
+        font-weight: 700;
+      }
+      .upd {
+        margin: 6px 0 0;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      select {
+        min-height: 44px;
+        font: inherit;
+        font-size: 16px;
+        color: inherit;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
+      }
+      :focus-visible {
+        outline: 3px solid var(--void);
+        outline-offset: 2px;
+      }
+      main.wrap {
+        padding-top: 28px;
+        padding-bottom: 40px;
+      }
+      .sum {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--void);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 8px;
+      }
+      .sum ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      section {
+        padding-top: 22px;
+      }
+      h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      p {
+        margin: 0 0 10px;
+      }
+      ul {
+        margin: 0 0 10px;
+        padding-left: 22px;
+      }
+      a {
+        color: var(--void);
+      }
+      code {
+        font-size: 14px;
+        background: var(--soft);
+        padding: 1px 5px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      .box {
+        background: var(--soft);
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      footer {
+        font-size: 13px;
+        color: var(--mute);
+        padding-block: 24px 40px;
+        border-top: 1px solid var(--line);
+      }
+      footer a {
+        color: inherit;
+      }
+      [data-lang] {
+        display: none;
+      }
+      html[lang="en"] [data-lang="en"],
+      html[lang="de"] [data-lang="de"] {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div>
+          <nav class="crumbs">
+            <a href="./" data-lang="en">← All tools</a
+            ><a href="./" data-lang="de">← Alle Tools</a>
+          </nav>
+          <h1 data-lang="en">Privacy Policy</h1>
+          <h1 data-lang="de">Datenschutzerklärung</h1>
+          <p class="upd" data-lang="en">Last updated: November 2026</p>
+          <p class="upd" data-lang="de">Stand: November 2026</p>
+        </div>
+        <select id="lang" aria-label="Language / Sprache">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div data-lang="en">
+        <div class="sum">
+          <strong>In short</strong>
+          <ul>
+            <li>
+              No accounts, no cookies, no tracking, no analytics, no ads, no
+              external fonts.
+            </li>
+            <li>
+              Your lists and settings stay in your own browser. I never receive
+              them.
+            </li>
+            <li>
+              The hosting provider (GitHub) and the services that provide game
+              data see your IP address as part of normal web requests.
+            </li>
+          </ul>
+        </div>
+
+        <section>
+          <h2>1. Who runs this site</h2>
+          <p>
+            This website (icehades.github.io, including the Prime Hunt Planner
+            and the Resource Calculator) is a private, non-commercial fan
+            project run by <strong>IceHades</strong>. It earns no money and
+            shows no ads.
+          </p>
+          <p class="box">
+            Contact for all privacy questions:<br />Email: icehades@pm.me<br />GitHub:
+            <a href="https://github.com/IceHades">github.com/IceHades</a>
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Hosting on GitHub Pages</h2>
+          <p>
+            This website is hosted on GitHub Pages, a service of GitHub, Inc.,
+            88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you
+            visit a page, your browser connects to GitHub's servers. According
+            to GitHub, the IP address of visitors to GitHub Pages sites is
+            logged and stored for security purposes. GitHub may also process
+            technical data such as browser type and time of access.
+          </p>
+          <p>
+            I have no access to these logs. The legal basis is my legitimate
+            interest in providing a secure, reliable website (Art. 6(1)(f)
+            GDPR). Data may be transferred to the USA. GitHub relies on standard
+            contractual clauses and, according to Microsoft, maintains its own
+            certification under the EU-U.S. Data Privacy Framework.
+          </p>
+          <p>
+            More information:
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              >GitHub Privacy Statement</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Data stored in your browser</h2>
+          <p>
+            The tools save your data in your browser's local storage
+            (<code>localStorage</code>) so it is still there on your next visit.
+            This data never leaves your device and is not sent to me or anyone
+            else.
+          </p>
+          <ul>
+            <li>
+              <code>hub-lang</code>: language of the start page and this page
+            </li>
+            <li>
+              <code>pjp-v1</code>, <code>pjp-data</code>: Prime Hunt Planner
+              wishlist, owned parts, settings and cached game data
+            </li>
+            <li>
+              <code>wrc-v1</code>, <code>wrc-list</code>,
+              <code>wrc-items</code>, <code>wrc-recipes</code>: Resource
+              Calculator build queue, amounts, settings and cached game data
+            </li>
+          </ul>
+          <p>
+            This storage is strictly necessary for the functions you use
+            (Section 25(2) No. 2 TDDDG). You can delete it at any time by
+            clearing this website's data in your browser settings.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Loading game data</h2>
+          <p>
+            To show current game data, the tools load it directly from your
+            browser from these services:
+          </p>
+          <ul>
+            <li>
+              <strong>warframestat.us</strong>
+              (<code>api.warframestat.us</code>,
+              <code>drops.warframestat.us</code>), run by the community project
+              Warframe Community Developers (WFCD): used by both tools.
+            </li>
+            <li>
+              <strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>), a
+              content delivery network: used by the Resource Calculator to load
+              part recipes. See the
+              <a href="https://www.jsdelivr.com/terms/privacy-policy"
+                >jsDelivr Privacy Policy</a
+              >.
+            </li>
+          </ul>
+          <p>
+            As with any web request, these services receive your IP address, the
+            time of the request and technical information about your browser. I
+            have no control over how they process this data. The legal basis is
+            my legitimate interest in offering the tools' functions (Art.
+            6(1)(f) GDPR). To keep requests to a minimum, large data sets are
+            cached in your browser and fetched at most once a day.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Backup files</h2>
+          <p>
+            When you export a backup, the file is created on your device. It is
+            not uploaded anywhere. When you import a backup, it is read only by
+            your browser.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Links to other websites</h2>
+          <p>
+            The pages contain links to other websites, for example GitHub or the
+            WARFRAME Wiki. Data is only sent to them if you click a link. Their
+            own privacy policies apply there.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Your rights</h2>
+          <p>
+            Under the GDPR you have the right to access (Art. 15), rectification
+            (Art. 16), erasure (Art. 17), restriction of processing (Art. 18),
+            data portability (Art. 20) and to object to processing (Art. 21).
+            Since I do not store personal data myself, requests about server
+            logs or data requests are best sent directly to GitHub, WFCD or
+            jsDelivr. You also have the right to lodge a complaint with a data
+            protection supervisory authority (Art. 77).
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Changes</h2>
+          <p>
+            I will update this policy if the tools or the services they use
+            change. The current version is always available on this page.
+          </p>
+        </section>
+      </div>
+
+      <div data-lang="de">
+        <div class="sum">
+          <strong>Kurz gesagt</strong>
+          <ul>
+            <li>
+              Keine Konten, keine Cookies, kein Tracking, keine Analyse, keine
+              Werbung, keine externen Schriften.
+            </li>
+            <li>
+              Deine Listen und Einstellungen bleiben in deinem eigenen Browser.
+              Ich bekomme sie nie.
+            </li>
+            <li>
+              Der Hoster (GitHub) und die Dienste, die Spieldaten liefern, sehen
+              bei normalen Abrufen deine IP-Adresse.
+            </li>
+          </ul>
+        </div>
+
+        <section>
+          <h2>1. Betreiber</h2>
+          <p>
+            Diese Website (icehades.github.io, einschließlich Prime-Jagd-Planer
+            und Ressourcen-Rechner) ist ein privates, nicht-kommerzielles
+            Fan-Projekt von <strong>IceHades</strong>. Sie verdient kein Geld
+            und zeigt keine Werbung.
+          </p>
+          <p class="box">
+            Kontakt für alle Datenschutzfragen:<br />E-Mail: icehades@pm.me<br />GitHub:
+            <a href="https://github.com/IceHades">github.com/IceHades</a>
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Hosting bei GitHub Pages</h2>
+          <p>
+            Diese Website wird über GitHub Pages gehostet, einen Dienst der
+            GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107,
+            USA. Beim Aufruf einer Seite verbindet sich dein Browser mit den
+            Servern von GitHub. Laut GitHub wird die IP-Adresse von Besuchern
+            von GitHub-Pages-Seiten zu Sicherheitszwecken protokolliert und
+            gespeichert. GitHub kann außerdem technische Daten wie Browsertyp
+            und Zugriffszeit verarbeiten.
+          </p>
+          <p>
+            Ich habe keinen Zugriff auf diese Protokolle. Rechtsgrundlage ist
+            mein berechtigtes Interesse an einer sicheren und zuverlässigen
+            Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA
+            übermittelt werden. GitHub stützt sich auf Standardvertragsklauseln
+            und ist laut Microsoft unter dem EU-U.S. Data Privacy Framework
+            eigenständig zertifiziert.
+          </p>
+          <p>
+            Mehr dazu:
+            <a
+              href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+              >GitHub Privacy Statement</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Daten in deinem Browser</h2>
+          <p>
+            Die Tools speichern deine Daten im lokalen Speicher deines Browsers
+            (<code>localStorage</code>), damit sie beim nächsten Besuch noch da
+            sind. Diese Daten verlassen dein Gerät nicht und werden weder an
+            mich noch an andere gesendet.
+          </p>
+          <ul>
+            <li>
+              <code>hub-lang</code>: Sprache der Startseite und dieser Seite
+            </li>
+            <li>
+              <code>pjp-v1</code>, <code>pjp-data</code>: Wunschliste,
+              vorhandene Teile, Einstellungen und zwischengespeicherte
+              Spieldaten des Prime-Jagd-Planers
+            </li>
+            <li>
+              <code>wrc-v1</code>, <code>wrc-list</code>,
+              <code>wrc-items</code>, <code>wrc-recipes</code>: Bauliste,
+              Mengen, Einstellungen und zwischengespeicherte Spieldaten des
+              Ressourcen-Rechners
+            </li>
+          </ul>
+          <p>
+            Diese Speicherung ist für die von dir genutzten Funktionen unbedingt
+            erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit
+            löschen, indem du in deinem Browser die Website-Daten dieser Seite
+            entfernst.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Abruf von Spieldaten</h2>
+          <p>
+            Um aktuelle Spieldaten anzuzeigen, laden die Tools diese direkt aus
+            deinem Browser von folgenden Diensten:
+          </p>
+          <ul>
+            <li>
+              <strong>warframestat.us</strong>
+              (<code>api.warframestat.us</code>,
+              <code>drops.warframestat.us</code>), betrieben vom
+              Community-Projekt Warframe Community Developers (WFCD): genutzt
+              von beiden Tools.
+            </li>
+            <li>
+              <strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>), ein
+              Content-Delivery-Netzwerk: genutzt vom Ressourcen-Rechner für die
+              Teile-Baupläne. Siehe
+              <a href="https://www.jsdelivr.com/terms/privacy-policy"
+                >Datenschutzerklärung von jsDelivr</a
+              >.
+            </li>
+          </ul>
+          <p>
+            Wie bei jedem Abruf im Internet erhalten diese Dienste deine
+            IP-Adresse, den Zeitpunkt und technische Angaben zu deinem Browser.
+            Wie sie diese Daten verarbeiten, kann ich nicht beeinflussen.
+            Rechtsgrundlage ist mein berechtigtes Interesse, die Funktionen der
+            Tools anzubieten (Art. 6 Abs. 1 lit. f DSGVO). Um die Abrufe gering
+            zu halten, werden große Datensätze in deinem Browser
+            zwischengespeichert und höchstens einmal täglich neu geladen.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Backup-Dateien</h2>
+          <p>
+            Wenn du ein Backup exportierst, wird die Datei auf deinem Gerät
+            erstellt und nirgendwohin hochgeladen. Beim Import liest nur dein
+            Browser die Datei.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Links zu anderen Websites</h2>
+          <p>
+            Die Seiten enthalten Links zu anderen Websites, zum Beispiel GitHub
+            oder das WARFRAME Wiki. Daten gehen nur dorthin, wenn du einen Link
+            anklickst. Dort gelten die jeweiligen Datenschutzerklärungen.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Deine Rechte</h2>
+          <p>
+            Nach der DSGVO hast du das Recht auf Auskunft (Art. 15),
+            Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der
+            Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und
+            Widerspruch (Art. 21). Da ich selbst keine personenbezogenen Daten
+            speichere, richtest du Anfragen zu Server-Protokollen oder
+            Datenabrufen am besten direkt an GitHub, WFCD oder jsDelivr.
+            Außerdem hast du das Recht, dich bei einer
+            Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77).
+          </p>
+        </section>
+
+        <section>
+          <h2>8. Änderungen</h2>
+          <p>
+            Ich passe diese Erklärung an, wenn sich die Tools oder die genutzten
+            Dienste ändern. Die aktuelle Fassung findest du immer auf dieser
+            Seite.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p data-lang="en">
+          Unofficial fan site, not affiliated with or endorsed by Digital
+          Extremes. Warframe is a trademark of Digital Extremes Ltd.
+        </p>
+        <p data-lang="de">
+          Inoffizielle Fan-Seite, nicht mit Digital Extremes verbunden oder von
+          ihnen autorisiert. Warframe ist eine Marke von Digital Extremes Ltd.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      {
+        let L = "en";
+        try {
+          const s = localStorage.getItem("hub-lang");
+          if (s === "en" || s === "de") L = s;
+        } catch (e) {}
+        const hs = location.hash.slice(1);
+        if (hs === "en" || hs === "de") L = hs;
+        const sel = document.querySelector("#lang");
+        const apply = () => {
+          document.documentElement.lang = L;
+          document.title =
+            L === "de"
+              ? "Datenschutzerklärung · Warframe Fan-Tools"
+              : "Privacy Policy · Warframe Fan Tools";
+          sel.value = L;
+        };
+        sel.addEventListener("change", (e) => {
+          L = e.target.value === "de" ? "de" : "en";
+          try {
+            localStorage.setItem("hub-lang", L);
+          } catch (x) {}
+          apply();
+        });
+        apply();
+      }
+    </script>
+  </body>
+</html>
