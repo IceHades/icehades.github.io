@@ -17,10 +17,10 @@ Start page for my free, open-source Warframe helpers.
 
 ## How it works
 
-This repository only contains the start page: a single static `index.html` with no build step, no backend and no dependencies.
+This repository contains the start page (`index.html`) and the privacy policy for all tools (`privacy.html`). Both are static pages with no build step, no backend and no dependencies.
 Each tool lives in its own repository and is served by GitHub Pages under its own path.
 
-The start page makes no network requests. Its only stored value is the selected language (`hub-lang` in `localStorage`).
+Neither page makes network requests. Their only stored value is the selected language (`hub-lang` in `localStorage`).
 
 ## Privacy
 
